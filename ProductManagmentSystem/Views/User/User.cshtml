@@ -1,0 +1,66 @@
+﻿
+@model User
+
+@{
+    ViewData["Title"] = "Profile";
+    bool isCustomer = @Model is Customer;
+    bool isAdmin = @Model is Admin; 
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg profile-card">
+        <div class="card-body text-center">
+            <h2 class="card-title mb-4 text-purple">@Html.DisplayFor(c => c.Name)</h2>
+
+            <ul class="list-group list-group-flush text-start">
+                <li class="list-group-item">
+                    <strong>UserName:</strong> @TempData["UserName"]
+                </li>
+                <li class="list-group-item">
+                    <strong>Email:</strong> @Html.DisplayFor(c => c.Email)
+                </li>
+
+                @if (isCustomer)
+                {
+                    Customer customer = (Customer)Model;
+                    <li class="list-group-item">
+                        <strong>Phone:</strong> @customer.PhoneNumber
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Address:</strong> @customer.Address
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Balance:</strong> @customer.Balance
+                    </li>
+                }
+                else if (isAdmin)
+                {
+                    <li class="list-group-item">
+                        <strong>Role:</strong> Admin
+                    </li>
+                }
+            </ul>
+
+            <div class="mt-4">
+                <a asp-action="EditProfile" asp-route-id="@Model.Id" class="btn btn-purple px-4">
+                    Edit Profile
+                </a>
+            </div>
+
+            @if (isAdmin)
+            {
+                <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+                    <a asp-action="AddProduct" asp-controller="Product" class="btn btn-success px-4">
+                        Add Product
+                    </a>
+                    <a asp-action="RemoveProduct" asp-controller="Product" class="btn btn-danger px-4">
+                        Remove Product
+                    </a>
+                    <a asp-action="Index" asp-controller="Order" class="btn btn-info px-4">
+                        Show Orders
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

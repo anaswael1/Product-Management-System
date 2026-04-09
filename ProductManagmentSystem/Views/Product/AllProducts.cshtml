@@ -1,0 +1,42 @@
+﻿@model List<Product>
+
+@{
+    ViewData["Title"] = "All Products";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center text-primary">All Products</h2>
+
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Category : @product.Category.Name<h5/>
+                        <h6 class="card-title">Name: @product.Name</h6>
+                        <p class="card-text text-muted">
+                            Price: $@product.Price.ToString("F2")
+                        </p>
+
+                       
+                            <div class="d-flex justify-content-center gap-2">
+                               
+                                <form asp-action="Remove"
+                                      asp-controller="Product"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to remove this product?');">
+                                    <input type="hidden" name="id" value="@product.Id" />
+                                    <button type="submit" class="btn btn-danger">
+                                        🗑 Remove
+                                    </button>
+                                </form>
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,141 @@
+﻿@model Account
+
+@{
+    Layout = "_EmptyLayout";
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-center">
+    <div class="login-container">
+        <h2 class="login-title">Login</h2>
+
+        <form asp-action="CheckLogin" asp-controller="Account" method="post" class="login-form">
+            <div class="form-group">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-input" placeholder="username" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" class="form-input" placeholder="password" id="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showPassword" onclick="ShowPassword()" />
+                    <label for="showPassword">Show Password</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <a asp-controller="Account" asp-action="Register" class="register-link">
+                    Don't Have Account? Register Now!
+                </a>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Login" class="btn-login" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function ShowPassword() {
+        var passField = document.getElementById("Password");
+        passField.type = (passField.type === "password") ? "text" : "password";
+    }
+</script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: mediumpurple;
+        margin: 0;
+    }
+
+    .page-center {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-container {
+        background: #6a0dad;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 350px;
+        min-width: 280px;
+        color: white;
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+
+    .login-form .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #e0e0e0;
+    }
+
+    .form-input {
+        padding: 8px 10px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        transition: box-shadow 0.3s;
+    }
+
+    .form-input:focus {
+        box-shadow: 0 0 0 2px #d1a3ff;
+    }
+
+    .checkbox-group {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #f3e5ff;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 10px;
+        background-color: mediumpurple;
+        border: none;
+        border-radius: 6px;
+        color: #6a0dad;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .btn-login:hover {
+        background: #d1a3ff;
+        color: #fff;
+    }
+
+    .register-link {
+        font-size: 14px;
+        color: #f3e5ff;
+        text-decoration: none;
+    }
+
+    .register-link:hover {
+        text-decoration: underline;
+    }
+</style>

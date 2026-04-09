@@ -1,0 +1,139 @@
+﻿
+@model Customer
+
+@{
+    ViewData["Title"] = "EditProfile";
+}
+
+<div class="page-center">
+    <div class="profile-container">
+        <h2 class="profile-title">Edit Profile</h2>
+
+        <form asp-action="SaveProfile" asp-controller="User" asp-route-id="@Model.Id" asp-route-Balance="@Model.Balance" method="post" class="profile-form">
+
+            <div class="form-group">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="text" class="form-input" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" type="text" class="form-input" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" type="text" class="form-input" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="form-links">
+                <a asp-controller="User" asp-action="EditPassword" asp-route-id="@Model.Id" class="link-change-password">Change Password</a>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn-save" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: mediumpurple;
+        margin: 0;
+    }
+
+    .page-center {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .profile-container {
+        background: #6a0dad;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 450px;
+        color: white;
+    }
+
+    .profile-title {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #fff;
+    }
+
+    .profile-form .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #e0e0e0;
+    }
+
+    .form-input {
+        padding: 8px 10px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        transition: box-shadow 0.3s;
+    }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 2px #d1a3ff;
+        }
+
+    .btn-save {
+        width: 100%;
+        padding: 10px;
+        background-color: mediumpurple;
+        border: none;
+        border-radius: 6px;
+        color: #6a0dad;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+        .btn-save:hover {
+            background: #d1a3ff;
+            color: #fff;
+        }
+
+    .form-links {
+        text-align: right;
+        margin-bottom: 15px;
+    }
+
+    .link-change-password {
+        color: #d1a3ff;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .link-change-password:hover {
+            text-decoration: underline;
+        }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial.cshtml" />
+}

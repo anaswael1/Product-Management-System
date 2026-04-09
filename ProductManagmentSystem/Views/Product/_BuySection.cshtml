@@ -1,0 +1,12 @@
+﻿@model Product
+
+<form asp-action="Buy" asp-controller="Product" method="get">
+    <input type="hidden" name="productId" value="@Model.Id" id="productId" />
+
+    <label class="fw-bold">Enter Quantity:</label>
+    <input type="number" name="quantity" id="quantity"
+           min="1" max="@Model.AvailableQuantity"
+           class="form-control w-50 d-inline-block" required />
+
+    <button type="submit" class="btn btn-success mt-2">Confirm Purchase</button>
+</form>

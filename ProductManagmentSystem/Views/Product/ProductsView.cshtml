@@ -1,0 +1,81 @@
+﻿
+@model List<Product>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info text-center">
+        @TempData["Message"]
+    </div>
+}
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2 class="text-center my-4">Products</h2>
+
+<div class="container">
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            string folder = "Others"; // default
+            if (product.Description.Contains("Keyboard", StringComparison.OrdinalIgnoreCase))
+            {
+                folder = "Keyboards";
+            }
+            else if (product.Description.Contains("SmartPhone", StringComparison.OrdinalIgnoreCase))
+            {
+                folder = "Mobiles";
+            }
+            else if (product.Description.Contains("Book", StringComparison.OrdinalIgnoreCase))
+            {
+                folder = "Books";
+            }
+            else if (product.Description.Contains("Bag", StringComparison.OrdinalIgnoreCase))
+            {
+                folder = "Bags";
+            }
+            else if (product.Description.Contains("Laptop", StringComparison.OrdinalIgnoreCase))
+            {
+                folder = "Laptops";
+            }
+
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm h-100 text-center border-0" style="border-radius: 15px;">
+                    <img src="~/Images/@folder/@product.ImageUrl"
+                         class="card-img-top"
+                         alt="@product.Name"
+                         style="height:200px; object-fit:contain; border-radius: 15px 15px 0 0;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title text-purple fw-bold">@product.Name</h5>
+                        <p class="fw-bold text-dark">Price: $@product.Price.ToString("F2")</p>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <a asp-action="ProductDetails" asp-controller="Product" asp-route-id="@product.Id" asp-route-buyNow = "true" class="btn btn-purple w-50 me-2">Buy Now</a>
+                            <a asp-action="ProductDetails" asp-controller="Product" asp-route-id="@product.Id" class="btn btn-outline-secondary w-50">View Detail</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .btn-purple {
+        background-color: #6f42c1;
+        color: white;
+        border-radius: 10px;
+        transition: 0.3s ease-in-out;
+    }
+
+        .btn-purple:hover {
+            background-color: #5a34a8;
+            color: #fff;
+        }
+
+    .text-purple {
+        color: #6f42c1;
+    }
+</style>

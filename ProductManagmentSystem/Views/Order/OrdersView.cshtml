@@ -1,0 +1,60 @@
+﻿@model List<Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-purple">📦 Orders</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No orders found.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered shadow-lg">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Customer</th>
+                    <th>Products</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            @order.Customer?.Name <br />
+                            <small class="text-muted">(@order.Customer?.Email)</small>
+                        </td>
+                        <td>
+                            <ul class="list-unstyled">
+                                @foreach (var op in order.Products)
+                                {
+                                    // Since many-to-many with payload: need OrderProducts to get Quantity
+                                    var orderProduct = op.OrderProducts
+                                    .FirstOrDefault(x => x.OrderId == order.Id);
+
+                                    <li>
+                                        <strong>@op.Name</strong> -
+                                        Qty: @orderProduct?.Quantity
+                                        ($@op.Price.ToString("F2"))
+                                    </li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+

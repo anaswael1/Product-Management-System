@@ -1,0 +1,161 @@
+﻿
+@model RegisterModel
+
+@{
+    Layout = "_EmptyLayout";
+    ViewData["Title"] = "Register";
+}
+
+<div class="page-center">
+    <div class="register-container">
+        <h2 class="register-title">Register</h2>
+
+        <form asp-action="AddNewCustomer" asp-controller="Account" method="post" class="register-form">
+
+            <div class="form-group">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-input" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" id="Password" class="form-input" value="@Model?.Password"/>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" type="password" id="ConfirmPassword" class="form-input" value="@Model?.ConfirmPassword" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="showPasswords" onclick="ShowPasswords()" />
+                <label for="showPasswords">Show Passwords</label>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-input" placeholder="yourGmail@gmail.com"/>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-input" placeholder="+20"/>
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-input" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Register" class="btn-register" />
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    function ShowPasswords() {
+        var pass = document.getElementById("Password");
+        var confirmPass = document.getElementById("ConfirmPassword");
+        var type = pass.type === "password" ? "text" : "password";
+        pass.type = type;
+        confirmPass.type = type;
+    }
+</script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: mediumpurple; 
+        margin: 0;
+    }
+
+    .page-center {
+        min-height: calc(100vh - 120px); 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .register-container {
+        background: #6a0dad; 
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 450px;
+        color: white;
+    }
+
+    .register-title {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #fff;
+    }
+
+    .register-form .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #e0e0e0;
+    }
+
+    .form-input {
+        padding: 8px 10px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        transition: box-shadow 0.3s;
+    }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 2px #d1a3ff;
+        }
+
+    .checkbox-group {
+        margin: 10px 0;
+        font-size: 14px;
+        color: #f3e5ff;
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 10px;
+        background-color: mediumpurple;
+        border: none;
+        border-radius: 6px;
+        color: #6a0dad;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+        .btn-register:hover {
+            background: #d1a3ff;
+            color: #fff;
+        }
+</style>
+
+@section Scripts{
+    <partial name = "_ValidationScriptsPartial.cshtml" />
+}

@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Controllers",
+    "\\Data",
+    "\\Models",
+    "\\Views",
+    "\\Views\\Account",
+    "\\Views\\Home",
+    "\\Views\\Order",
+    "\\Views\\Product",
+    "\\Views\\User"
+  ],
+  "SelectedNode": "\\Views\\User\\EditAdminProfile.cshtml",
+  "PreviewInSolutionExplorer": false
+}
